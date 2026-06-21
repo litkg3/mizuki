@@ -3,7 +3,7 @@ title: Python笔记（自用）
 published: 2026-06-17
 description: Python自用学习笔记，涵盖类型注解、类型提示等进阶语法特性
 alias: "python"
-tags: ["tutorial", "note"]
+tags: ["python", "note"]
 category: "Technology"
 ---
 
@@ -2328,27 +2328,26 @@ soup.h1.text #soup.h1.string
 soup.find("p", class_="text")
 ```
 
-| <font style="color:rgb(15, 17, 21);">方法</font> | <font style="color:rgb(15, 17, 21);">功能</font> | <font style="color:rgb(15, 17, 21);">返回值</font> | <font style="color:rgb(15, 17, 21);">找不到时</font> |
+| 方法 | <font style="color:rgb(15, 17, 21);">功能</font> | <font style="color:rgb(15, 17, 21);">返回值</font> | <font style="color:rgb(15, 17, 21);">找不到时</font> |
 | --- | --- | --- | --- |
-| `**<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">soup.find(name, attrs, ...)</font>**` | <font style="color:rgb(15, 17, 21);">查找</font>**<font style="color:rgb(15, 17, 21);">第一个</font>**<font style="color:rgb(15, 17, 21);">匹配的标签</font> | <font style="color:rgb(15, 17, 21);">单个</font><font style="color:rgb(15, 17, 21);"> </font>`<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">Tag</font>`<br/><font style="color:rgb(15, 17, 21);"> </font><font style="color:rgb(15, 17, 21);">对象</font> | `<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">None</font>` |
-| `**<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">soup.find_all(name, attrs, ...)</font>**` | <font style="color:rgb(15, 17, 21);">查找</font>**<font style="color:rgb(15, 17, 21);">所有</font>**<font style="color:rgb(15, 17, 21);">匹配的标签</font> | <font style="color:rgb(15, 17, 21);">包含</font><font style="color:rgb(15, 17, 21);"> </font>`<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">Tag</font>`<br/><font style="color:rgb(15, 17, 21);"> </font><font style="color:rgb(15, 17, 21);">对象的</font>`<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">list</font>` | <font style="color:rgb(15, 17, 21);">空列表</font><font style="color:rgb(15, 17, 21);"> </font>`<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">[]</font>` |
+| `soup.find(name, attrs, ...)` | 查找第一个匹配的标签 | 单个 `Tag`<br/> 对象 | `None` |
+| `soup.find_all(name, attrs, ...)` | 查找所有匹配的标签 | 包含 `Tag`<br/> 对象的`list` | 空列表 `[]` |
 
 
-**<font style="color:rgb(15, 17, 21);">进阶：使用CSS选择器</font>**
+进阶：使用CSS选择器
 
-+ `**<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">soup.select('selector')</font>**`<font style="color:rgb(15, 17, 21);">：返回所有匹配元素的</font>**<font style="color:rgb(15, 17, 21);">列表</font>**<font style="color:rgb(15, 17, 21);">。</font>
-+ `**<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">soup.select_one('selector')</font>**`<font style="color:rgb(15, 17, 21);">：返回第一个匹配的</font>**<font style="color:rgb(15, 17, 21);">单个元素</font>**
++ `soup.select('selector')`：返回所有匹配元素的列表。
++ `soup.select_one('selector')`：返回第一个匹配的单个元素
 
-**<font style="color:rgb(15, 17, 21);">文本提取：</font>**
+文本提取：
 
-| <font style="color:rgb(15, 17, 21);">方法</font> | <font style="color:rgb(15, 17, 21);">说明</font> | <font style="color:rgb(15, 17, 21);">示例</font> |
+| 方法 | 说明 | 示例 |
 | --- | --- | --- |
-| `<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">tag.get_text()</font>` | <font style="color:rgb(15, 17, 21);">获取所有内部文本（包括子孙），可传分隔符</font> | `<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">tag.get_text(strip=True)</font>` |
-| `<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">.string</font>` | <font style="color:rgb(15, 17, 21);">仅当标签</font>**<font style="color:rgb(15, 17, 21);">内部只有一个文本节点</font>**<font style="color:rgb(15, 17, 21);">时有效，否则为</font><font style="color:rgb(15, 17, 21);"> </font>`<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">None</font>` | `<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);"><p>Hello</p></font>`<br/><font style="color:rgb(15, 17, 21);"> </font><font style="color:rgb(15, 17, 21);">可以得到</font><font style="color:rgb(15, 17, 21);"> </font>`<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">'Hello'</font>` |
-| `<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">.strings</font>` | <font style="color:rgb(15, 17, 21);">生成器，返回</font>**<font style="color:rgb(15, 17, 21);">所有</font>**<font style="color:rgb(15, 17, 21);">子孙文本节点</font> | <font style="color:rgb(15, 17, 21);">适合处理混杂标签与文本</font> |
-| `<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">.stripped_strings</font>` | <font style="color:rgb(15, 17, 21);">同</font><font style="color:rgb(15, 17, 21);"> </font>`<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">.strings</font>`<br/><font style="color:rgb(15, 17, 21);">，但自动去除空白</font> | **<font style="color:rgb(15, 17, 21);">最常用于抽取纯文本列表</font>** |
+| `tag.get_text()` | 获取所有内部文本（包括子孙），可传分隔符 | `tag.get_text(strip=True)` |
+| `.string` | 仅当标签内部只有一个文本节点时有效，否则为 `None` | `<p>Hello</p>`<br/> 可以得到 `'Hello'` |
+| `.strings` | 生成器，返回所有子孙文本节点 | 适合处理混杂标签与文本 |
+| `.stripped_strings` | 同 `.strings`<br/>，但自动去除空白 | 最常用于抽取纯文本列表 |
 
 
-## <font style="color:rgb(15, 17, 21);">pathlib</font>
-
+## pathlib
 

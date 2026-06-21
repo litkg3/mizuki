@@ -146,6 +146,7 @@ export const siteConfig: SiteConfig = {
 
 			subtitle: [
 				"太久了，茉莉花茶已经淡了。",
+				"相信奇迹的人本身就和奇迹一样了不起。",
 			],
 			typewriter: {
 				enable: true, // 启用副标题打字机效果
