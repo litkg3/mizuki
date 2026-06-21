@@ -16,7 +16,7 @@ export type DeviceCategory = Record<string, Device[]> & {
 export const devicesData: DeviceCategory = {
 	OnePlus: [
 		{
-			name: "OnePlus 13T",
+			name: "iPhone 16Pro",
 			image: "/images/device/oneplus13t.webp",
 			specs: "Gray / 16G + 1TB",
 			description: "Flagship performance, Hasselblad imaging, 80W SuperVOOC.",
